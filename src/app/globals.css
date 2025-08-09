@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0b0b;
+  --fg: #ffffff;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.card {
+  @apply rounded-2xl bg-neutral-900 border border-neutral-800 p-4 shadow;
+}
+
+.button {
+  @apply active:scale-[0.98] transition-transform;
+}
+
+/* Mobile safe area padding */
+.safe {
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Leaflet dark tweaks */
+.leaflet-container {
+  background: #0b0b0b;
+}
