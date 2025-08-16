@@ -1,31 +1,41 @@
 "use client";
+
 import { useStore } from "@/lib/store";
-import { useTranslation } from "react-i18next";
 
 export default function HistoryPage() {
-  const { t } = useTranslation();
   const incidents = useStore(s => s.incidents);
 
-  return (
-    <div className="py-4 space-y-3">
-      <h1 className="text-xl font-semibold">{t("history.title")}</h1>
-      <div className="space-y-2">
-        {incidents.length === 0 && (
-          <div className="text-sm text-neutral-400">{t("history.none")}</div>
-        )}
-        {incidents.map((inc, idx) => (
-          <div key={idx} className="card flex items-center justify-between">
-            <div className="text-sm">
-              <div className="font-medium">{new Date(inc.timestamp).toLocaleString()}</div>
-              <div className="text-neutral-400 text-xs">{inc.id}</div>
-              {inc.location && (
-                <div className="text-xs">Lat {inc.location.lat.toFixed(4)}, Lng {inc.location.lng.toFixed(4)}</div>
-              )}
-            </div>
-            <div className="text-xs">{inc.silent ? t("common.silent") : t("common.audible")}</div>
-          </div>
-        ))}
+  if (!incidents.length) {
+    return (
+      <div className="py-6 text-sm text-neutral-400">
+        No past incidents
       </div>
+    );
+  }
+
+  return (
+    <div className="py-6 space-y-3">
+      <h1 className="text-xl font-semibold">History</h1>
+      {incidents.map(inc => (
+        <div key={inc.id} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-4 space-y-1">
+          <div className="text-sm text-neutral-300">
+            {new Date(inc.timestamp).toLocaleString()}
+          </div>
+          <div className="text-sm">
+            Silent: {inc.silent ? "Yes" : "No"}
+          </div>
+          {inc.category && (
+            <div className="text-sm">
+              Type: <span className="font-medium">{inc.category}</span>
+            </div>
+          )}
+          {inc.location && (
+            <div className="text-xs text-neutral-400">
+              {inc.location.lat.toFixed(5)}, {inc.location.lng.toFixed(5)}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

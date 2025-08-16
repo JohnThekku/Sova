@@ -1,23 +1,41 @@
+// src/components/BottomNav.tsx
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslation } from "react-i18next";
+
+function cx(...parts: Array<string | false | null | undefined>) {
+  return parts.filter(Boolean).join(" ");
+}
+
+const TABS = [
+  { href: "/",       label: "Home"   },
+  { href: "/live",   label: "Live"   },
+  { href: "/history",label: "History"},
+  { href: "/profile",label: "Profile"},
+];
 
 export default function BottomNav() {
-  const { t } = useTranslation();
   const pathname = usePathname();
-  const Item = ({ href, label }: { href: string, label: string }) => (
-    <Link href={href} className={`flex-1 text-center py-3 ${pathname === href ? 'text-white' : 'text-neutral-400'}`}>
-      {label}
-    </Link>
-  );
+
   return (
-    <nav className="safe sticky bottom-0 left-0 w-full border-t border-neutral-800 bg-neutral-900/80 backdrop-blur">
-      <div className="container flex">
-        <Item href="/" label={t("nav.home") as string} />
-        <Item href="/live" label={t("nav.live") as string} />
-        <Item href="/history" label={t("nav.history") as string} />
-        <Item href="/profile" label={t("nav.profile") as string} />
+    <nav className="fixed bottom-0 inset-x-0 z-40 border-t border-neutral-900 bg-black/85 backdrop-blur">
+      <div className="mx-auto max-w-md h-14 px-2 grid grid-cols-4 gap-1">
+        {TABS.map(tab => {
+          const active = pathname === tab.href || (tab.href !== "/" && pathname?.startsWith(tab.href));
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={cx(
+                "flex items-center justify-center text-sm rounded-md",
+                active ? "text-white font-medium" : "text-neutral-400 hover:text-white"
+              )}
+            >
+              {tab.label}
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );
